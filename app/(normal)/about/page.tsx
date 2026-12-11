@@ -244,13 +244,13 @@ export default function About() {
           if (!open) setSelectedIndex(null);
         }}
       >
-        <DialogContent className="sm:max-w-2xl">
+        <DialogContent aria-describedby={undefined} className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-2xl">
           {selectedPhoto && (
             <>
               <DialogTitle className="font-secondary text-xl font-medium text-primary pr-8">
                 {selectedPhoto.title[language]}
               </DialogTitle>
-              <div className="relative h-80 w-full overflow-hidden rounded-lg border border-border bg-section-bg sm:h-[28rem]">
+              <div className="relative h-[min(20rem,45dvh)] w-full overflow-hidden rounded-lg border border-border bg-section-bg sm:h-[min(28rem,55dvh)]">
                 <Image
                   src={selectedPhoto.image}
                   alt={selectedPhoto.title[language]}
@@ -259,7 +259,7 @@ export default function About() {
                   className="object-contain"
                 />
               </div>
-              <div className="flex items-center justify-between gap-3">
+              <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3">
                 <Button
                   type="button"
                   variant="outline"
@@ -268,9 +268,9 @@ export default function About() {
                   aria-label={language === "hi" ? "पिछली तस्वीर" : "Previous photo"}
                 >
                   <ChevronLeft aria-hidden="true" className="size-4" />
-                  {language === "hi" ? "पिछली" : "Previous"}
+                  <span className="hidden sm:inline">{language === "hi" ? "पिछली" : "Previous"}</span>
                 </Button>
-                <span className="text-xs font-medium tracking-widest text-text-secondary">
+                <span className="text-center text-xs font-medium tracking-widest text-text-secondary">
                   0{(selectedIndex ?? 0) + 1} / 0{galleryCategories.length}
                 </span>
                 <Button
@@ -280,7 +280,7 @@ export default function About() {
                   onClick={showNext}
                   aria-label={language === "hi" ? "अगली तस्वीर" : "Next photo"}
                 >
-                  {language === "hi" ? "अगली" : "Next"}
+                  <span className="hidden sm:inline">{language === "hi" ? "अगली" : "Next"}</span>
                   <ChevronRight aria-hidden="true" className="size-4" />
                 </Button>
               </div>

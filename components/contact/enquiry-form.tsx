@@ -176,7 +176,7 @@ export function EnquiryForm() {
             <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-success text-text-inverse">
               <CheckCircle2 aria-hidden="true" className="size-5" />
             </span>
-            <div className="space-y-1">
+            <div className="min-w-0 space-y-1">
               <h3 className="font-secondary text-xl font-medium text-primary">
                 {t.submittedTitle}
               </h3>
@@ -190,46 +190,46 @@ export function EnquiryForm() {
         <dl className="grid gap-3 rounded-xl border border-border bg-surface-alt p-5 text-sm sm:grid-cols-2">
           <div>
             <dt className="text-text-secondary">{t.name}</dt>
-            <dd className="mt-0.5 font-medium text-primary">{submitted.name}</dd>
+            <dd className="mt-0.5 font-medium break-words text-primary">{submitted.name}</dd>
           </div>
           <div>
             <dt className="text-text-secondary">{t.phone}</dt>
-            <dd className="mt-0.5 font-medium text-primary">{submitted.phone}</dd>
+            <dd className="mt-0.5 font-medium break-words text-primary">{submitted.phone}</dd>
           </div>
           {submitted.email.trim() && (
             <div>
               <dt className="text-text-secondary">{t.email}</dt>
-              <dd className="mt-0.5 font-medium text-primary">{submitted.email}</dd>
+              <dd className="mt-0.5 font-medium break-words text-primary">{submitted.email}</dd>
             </div>
           )}
           {submitted.course.trim() && (
             <div>
               <dt className="text-text-secondary">{t.course}</dt>
-              <dd className="mt-0.5 font-medium text-primary">{submitted.course}</dd>
+              <dd className="mt-0.5 font-medium break-words text-primary">{submitted.course}</dd>
             </div>
           )}
           {submitted.joiningDate && (
             <div>
               <dt className="text-text-secondary">{t.joiningDate}</dt>
-              <dd className="mt-0.5 font-medium text-primary">{submitted.joiningDate}</dd>
+              <dd className="mt-0.5 font-medium break-words text-primary">{submitted.joiningDate}</dd>
             </div>
           )}
           {submitted.message.trim() && (
             <div className="sm:col-span-2">
               <dt className="text-text-secondary">{t.message}</dt>
-              <dd className="mt-0.5 whitespace-pre-line font-medium text-primary">{submitted.message}</dd>
+              <dd className="mt-0.5 font-medium break-words whitespace-pre-line text-primary">{submitted.message}</dd>
             </div>
           )}
         </dl>
 
         <div className="flex flex-wrap items-center gap-3">
-          <Button asChild>
+          <Button asChild className="w-full sm:w-auto">
             <a href={site.phones[0].href}>
               <Phone aria-hidden="true" className="size-4" />
               {t.callNow} ({site.phones[0].label})
             </a>
           </Button>
-          <Button type="button" variant="outline" onClick={handleReset}>
+          <Button type="button" variant="outline" onClick={handleReset} className="w-full sm:w-auto">
             <RotateCcw aria-hidden="true" className="size-4" />
             {t.sendAnother}
           </Button>
@@ -240,9 +240,9 @@ export function EnquiryForm() {
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-4">
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
         <div className="space-y-2">
-          <Label htmlFor="enquiry-name" className="text-primary">
+          <Label htmlFor="enquiry-name" className="flex-wrap leading-snug text-primary">
             <User aria-hidden="true" className="size-4 text-text-secondary" />
             {t.name} <span className="text-secondary">*</span>
           </Label>
@@ -262,7 +262,7 @@ export function EnquiryForm() {
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="enquiry-phone" className="text-primary">
+          <Label htmlFor="enquiry-phone" className="flex-wrap leading-snug text-primary">
             <Phone aria-hidden="true" className="size-4 text-text-secondary" />
             {t.phone} <span className="text-secondary">*</span>
           </Label>
@@ -282,7 +282,7 @@ export function EnquiryForm() {
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="enquiry-email" className="text-primary">
+          <Label htmlFor="enquiry-email" className="flex-wrap leading-snug text-primary">
             <Mail aria-hidden="true" className="size-4 text-text-secondary" />
             {t.email} <span className="text-xs font-normal text-text-secondary">{t.optional}</span>
           </Label>
@@ -301,7 +301,7 @@ export function EnquiryForm() {
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="enquiry-course" className="text-primary">
+          <Label htmlFor="enquiry-course" className="flex-wrap leading-snug text-primary">
             <GraduationCap aria-hidden="true" className="size-4 text-text-secondary" />
             {t.course}
           </Label>
@@ -315,8 +315,8 @@ export function EnquiryForm() {
           />
         </div>
 
-        <div className="space-y-2 sm:col-span-2">
-          <Label htmlFor="enquiry-joining-date" className="text-primary">
+        <div className="space-y-2 md:col-span-2 lg:col-span-1 xl:col-span-2">
+          <Label htmlFor="enquiry-joining-date" className="flex-wrap leading-snug text-primary">
             <Calendar aria-hidden="true" className="size-4 text-text-secondary" />
             {t.joiningDate}
           </Label>
@@ -329,8 +329,8 @@ export function EnquiryForm() {
           />
         </div>
 
-        <div className="space-y-2 sm:col-span-2">
-          <Label htmlFor="enquiry-message" className="text-primary">
+        <div className="space-y-2 md:col-span-2 lg:col-span-1 xl:col-span-2">
+          <Label htmlFor="enquiry-message" className="flex-wrap leading-snug text-primary">
             <MessageSquare aria-hidden="true" className="size-4 text-text-secondary" />
             {t.message}
           </Label>
@@ -345,7 +345,7 @@ export function EnquiryForm() {
         </div>
       </div>
 
-      <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
         <p className="text-xs text-text-secondary">{t.requiredNote}</p>
         <Button type="submit" variant="secondary" size="lg" loading={isSubmitting} className="w-full sm:w-auto">
           <Send aria-hidden="true" className="size-4" />

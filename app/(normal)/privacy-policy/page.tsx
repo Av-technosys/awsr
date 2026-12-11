@@ -48,10 +48,10 @@ export default function PrivacyPolicy() {
                 id={section.id}
                 className="scroll-mt-8 grid gap-4 py-8 first:pt-0 last:pb-0 lg:grid-cols-12 lg:items-baseline lg:gap-12 lg:py-10"
               >
-                <div className="flex items-baseline gap-4 lg:col-span-5">
+                <div className="flex min-w-0 items-baseline gap-3 sm:gap-4 lg:col-span-5">
                   <span
                     aria-hidden="true"
-                    className="text-xs font-medium tracking-widest text-secondary"
+                    className="shrink-0 text-xs font-medium tracking-widest text-secondary"
                   >
                     0{index + 1}
                   </span>
@@ -60,7 +60,7 @@ export default function PrivacyPolicy() {
                   </h2>
                 </div>
 
-                <p className="text-base leading-7 text-text-secondary lg:col-span-7">
+                <p className="min-w-0 text-base leading-7 break-words text-text-secondary lg:col-span-7">
                   {section.summary[language]}
                 </p>
               </article>
