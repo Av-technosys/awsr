@@ -160,17 +160,17 @@ export default function Facilities() {
                   <p className="mt-1 text-sm text-text-secondary">{room.accommodation[language]}</p>
                 </div>
                 <dl className="space-y-3 p-5 text-sm">
-                  <div className="flex items-start justify-between gap-4">
+                  <div className="flex items-start justify-between gap-3 sm:gap-4">
                     <dt className="text-text-secondary">{text.roomFee}</dt>
                     <dd className="whitespace-nowrap text-primary tabular-nums">{formatPrice(room.roomFee)}</dd>
                   </div>
-                  <div className="flex items-start justify-between gap-4">
+                  <div className="flex items-start justify-between gap-3 sm:gap-4">
                     <dt className="text-text-secondary">{text.maintenance}</dt>
                     <dd className="whitespace-nowrap text-primary tabular-nums">{formatPrice(room.maintenance)}</dd>
                   </div>
-                  <div className="flex items-start justify-between gap-4 border-t border-border pt-4 font-semibold text-primary">
+                  <div className="flex items-start justify-between gap-3 sm:gap-4 border-t border-border pt-4 font-semibold text-primary">
                     <dt>{text.monthlyTotal}</dt>
-                    <dd className="text-xl whitespace-nowrap tabular-nums">{formatPrice(room.total)}</dd>
+                    <dd className="text-lg whitespace-nowrap tabular-nums sm:text-xl">{formatPrice(room.total)}</dd>
                   </div>
                 </dl>
               </article>
@@ -227,7 +227,7 @@ export default function Facilities() {
                 </h3>
                 <dl className="divide-y divide-border px-4">
                   {mealTimes.map((meal) => (
-                    <div key={meal.key} className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-3 py-3">
+                    <div key={meal.key} className="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-3 py-3 sm:grid-cols-[5.5rem_minmax(0,1fr)]">
                       <dt className="max-w-16 text-xs leading-6 font-medium text-primary">{meal.label[language]}</dt>
                       <dd className="text-sm leading-6 break-words text-text-secondary">{day[meal.key][language]}</dd>
                     </div>

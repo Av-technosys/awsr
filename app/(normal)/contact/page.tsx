@@ -81,7 +81,7 @@ export default function Contact() {
       >
         <Container>
           <div className="grid divide-y divide-border md:grid-cols-3 md:gap-x-10 md:divide-y-0 md:text-center lg:gap-x-12">
-            <article className="grid grid-cols-[8.5rem_minmax(0,1fr)] items-center gap-4 py-5 md:flex md:flex-col md:items-center md:gap-0 md:py-6">
+            <article className="grid gap-3 py-5 sm:grid-cols-[8.5rem_minmax(0,1fr)] sm:items-center sm:gap-4 md:flex md:flex-col md:items-center md:gap-0 md:py-6">
               <div className="flex items-center gap-2.5 md:contents">
                 <MapPin
                   aria-hidden="true"
@@ -96,7 +96,7 @@ export default function Contact() {
               </address>
             </article>
 
-            <article className="grid grid-cols-[8.5rem_minmax(0,1fr)] items-center gap-4 py-5 md:flex md:flex-col md:items-center md:gap-0 md:py-6">
+            <article className="grid gap-3 py-5 sm:grid-cols-[8.5rem_minmax(0,1fr)] sm:items-center sm:gap-4 md:flex md:flex-col md:items-center md:gap-0 md:py-6">
               <div className="flex items-center gap-2.5 md:contents">
                 <Phone
                   aria-hidden="true"
@@ -119,7 +119,7 @@ export default function Contact() {
               </div>
             </article>
 
-            <article className="grid grid-cols-[8.5rem_minmax(0,1fr)] items-center gap-4 py-5 md:flex md:flex-col md:items-center md:gap-0 md:py-6">
+            <article className="grid gap-3 py-5 sm:grid-cols-[8.5rem_minmax(0,1fr)] sm:items-center sm:gap-4 md:flex md:flex-col md:items-center md:gap-0 md:py-6">
               <div className="flex items-center gap-2.5 md:contents">
                 <Building2
                   aria-hidden="true"
@@ -140,7 +140,7 @@ export default function Contact() {
       <section className="bg-background pt-4 pb-12 sm:pt-6 sm:pb-16 lg:pb-20">
         <Container>
           <div className="grid items-stretch gap-8 lg:grid-cols-2 lg:gap-16">
-            <div className="flex flex-col">
+            <div className="flex min-w-0 flex-col">
               <p className="text-xs font-medium tracking-widest text-secondary uppercase">
                 {text.locationLabel}
               </p>
@@ -159,7 +159,7 @@ export default function Contact() {
               </div>
             </div>
 
-            <div id="enquiry-form" className="scroll-mt-8 flex flex-col">
+            <div id="enquiry-form" className="scroll-mt-8 flex min-w-0 flex-col">
               <p className="text-xs font-medium tracking-widest text-secondary uppercase">
                 {text.enquiryLabel}
               </p>
