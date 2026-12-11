@@ -86,6 +86,7 @@ export const roomPricing = [
 ];
 
 export const pricingNotes = [
+  { en: "Timings: 6:00 AM–9:00 PM.", hi: "समय: सुबह 6 बजे से रात 9 बजे तक।" },
   { en: "Monthly maintenance charges: ₹1,000 per person.", hi: "मासिक रखरखाव शुल्क ₹1,000 प्रति छात्रा अतिरिक्त है।" },
   { en: "Two-sharing and three-sharing room prices vary only according to room size.", hi: "दो और तीन शेयरिंग कमरों का शुल्क केवल कमरे के आकार के अनुसार अलग-अलग है।" },
 ];

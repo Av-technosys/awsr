@@ -79,9 +79,6 @@ export function Footer({ year }: { year: number }) {
             <address className="mt-3 text-sm leading-6 break-words text-text-secondary not-italic md:mt-5 md:leading-7">
               {hindi ? site.addressHi : site.address}
             </address>
-            <p className="mt-2 text-xs leading-5 text-text-secondary md:mt-3">
-              {hindi ? site.addressNoteHi : site.addressNote}
-            </p>
           </div>
 
           <div className="col-span-2 md:col-span-1 lg:col-span-3">
