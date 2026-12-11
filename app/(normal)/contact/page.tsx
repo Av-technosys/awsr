@@ -77,7 +77,7 @@ export default function Contact() {
 
       <section
         aria-label={hindi ? "कार्यालय विवरण" : "Office details"}
-        className="py-8 sm:py-12 md:py-16"
+        className="pt-12 pb-4 sm:pt-16 sm:pb-6 lg:pt-20 lg:pb-8"
       >
         <Container>
           <div className="grid divide-y divide-border md:grid-cols-3 md:gap-x-10 md:divide-y-0 md:text-center lg:gap-x-12">
@@ -91,7 +91,7 @@ export default function Contact() {
                   {text.addressTitle}
                 </h2>
               </div>
-              <address className="text-sm leading-6 text-text-secondary not-italic md:mt-4 md:max-w-xs md:leading-7">
+              <address className="text-sm leading-7 text-text-secondary not-italic md:mt-4 md:max-w-xs">
                 {hindi ? site.addressHi : site.address}
               </address>
             </article>
@@ -111,7 +111,7 @@ export default function Contact() {
                   <a
                     key={phone.href}
                     href={phone.href}
-                    className="text-sm font-medium text-primary transition-colors hover:text-secondary hover:underline md:text-base"
+                    className="text-sm font-medium text-primary transition-colors hover:text-secondary hover:underline"
                   >
                     {phone.label}
                   </a>
@@ -129,7 +129,7 @@ export default function Contact() {
                   {text.organisationTitle}
                 </h2>
               </div>
-              <p className="text-sm leading-6 text-text-secondary md:mt-4 md:max-w-xs md:leading-7">
+              <p className="text-sm leading-7 text-text-secondary md:mt-4 md:max-w-xs">
                 {hindi ? site.organisationHi : site.organisation}
               </p>
             </article>
@@ -137,17 +137,17 @@ export default function Contact() {
         </Container>
       </section>
 
-      <section className="border-t border-border bg-section-bg py-12 sm:py-16 lg:py-20">
+      <section className="bg-background pt-4 pb-12 sm:pt-6 sm:pb-16 lg:pb-20">
         <Container>
-          <div className="grid items-stretch gap-10 lg:grid-cols-2 lg:gap-12">
+          <div className="grid items-stretch gap-8 lg:grid-cols-2 lg:gap-16">
             <div className="flex flex-col">
               <p className="text-xs font-medium tracking-widest text-secondary uppercase">
                 {text.locationLabel}
               </p>
-              <h2 className="mt-3 font-secondary text-3xl font-normal text-primary sm:text-4xl">
+              <h2 className="mt-4 font-secondary font-normal text-primary">
                 {text.locationTitle}
               </h2>
-              <div className="mt-6 flex flex-1 overflow-hidden rounded-xl border border-border bg-surface">
+              <div className="mt-8 flex flex-1 overflow-hidden rounded-xl border border-border bg-surface">
                 <iframe
                   title={hindi ? site.nameHi : site.name}
                   src={embedMapSrc}
@@ -163,10 +163,10 @@ export default function Contact() {
               <p className="text-xs font-medium tracking-widest text-secondary uppercase">
                 {text.enquiryLabel}
               </p>
-              <h2 className="mt-3 font-secondary text-3xl font-normal text-primary sm:text-4xl">
+              <h2 className="mt-4 font-secondary font-normal text-primary">
                 {text.enquiryTitle}
               </h2>
-              <div className="mt-6 flex-1 rounded-xl border border-border bg-surface p-6 sm:p-8">
+              <div className="mt-8 flex-1 rounded-xl border border-border bg-surface p-6 sm:p-8">
                 <EnquiryForm />
               </div>
             </div>

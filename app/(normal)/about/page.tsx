@@ -111,11 +111,11 @@ export default function About() {
             </p>
           </div>
 
-          <div className="space-y-6 sm:space-y-8 lg:col-span-7">
-            <p className="font-secondary text-base leading-8 font-normal text-primary sm:text-2xl sm:leading-relaxed lg:text-3xl">
+          <div className="space-y-6 lg:col-span-7">
+            <p className="text-sm leading-7 text-text-secondary">
               {text.visionText}
             </p>
-            <p className="border-t border-border pt-6 text-base leading-8 text-text-secondary">
+            <p className="border-t border-border pt-5 text-sm leading-7 text-text-secondary">
               {text.closingText}
             </p>
             <div className="flex flex-wrap gap-x-8 gap-y-2 border-t border-border pt-5">
@@ -182,7 +182,7 @@ export default function About() {
         className="scroll-mt-8 py-12 sm:py-16 lg:py-20"
       >
         <Container>
-          <div className="mb-10 grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-16">
+          <div className="mb-8 grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-16">
             <div className="lg:col-span-5">
               <p className="text-xs font-medium tracking-widest text-secondary uppercase">
                 {text.galleryLabel}
@@ -203,7 +203,7 @@ export default function About() {
             {galleryCategories.map((item, index) => (
               <article
                 key={item.title.en}
-                className="w-[80%] shrink-0 snap-start border-t border-border pt-6 sm:w-auto sm:shrink"
+                className="w-[80%] shrink-0 snap-start border-t border-border pt-8 sm:w-auto sm:shrink lg:pt-10"
               >
                 <div className="mb-4 flex items-center justify-between">
                   <span
@@ -228,7 +228,7 @@ export default function About() {
                       className="object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                   </div>
-                  <h3 className="mt-5 font-secondary text-xl leading-snug font-medium text-primary transition-colors group-hover:text-secondary">
+                  <h3 className="mt-4 font-secondary text-2xl leading-snug font-medium text-primary transition-colors group-hover:text-secondary">
                     {item.title[language]}
                   </h3>
                 </button>
