@@ -71,14 +71,14 @@ export const roomPricing = [
   },
   {
     roomType: { en: "2 Sharing – Option 1", hi: "2 शेयरिंग – विकल्प 1" },
-    accommodation: { en: "Double Sharing", hi: "दो छात्राओं के लिए कमरा" },
+    accommodation: { en: "Smaller Room", hi: "छोटा कमरा" },
     roomFee: 10500,
     maintenance: 1000,
     total: 11500,
   },
   {
     roomType: { en: "2 Sharing – Option 2", hi: "2 शेयरिंग – विकल्प 2" },
-    accommodation: { en: "Double Sharing", hi: "दो छात्राओं के लिए कमरा" },
+    accommodation: { en: "Larger Room", hi: "बड़ा कमरा" },
     roomFee: 13500,
     maintenance: 1000,
     total: 14500,
