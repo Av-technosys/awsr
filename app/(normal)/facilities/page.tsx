@@ -18,10 +18,14 @@ import {
 import { useLanguage } from "@/components/providers/language-provider";
 import { Container } from "@/components/ui/container";
 import { site } from "@/lib/site";
-import { copy, eligibility, facilities, mealTimes, weeklyMenu } from "./content";
+import { copy, eligibility, facilities, mealTimes, pricingNotes, roomPricing, weeklyMenu } from "./content";
 
 const facilityIcons = [ShieldCheck, BookOpen, BedDouble, Utensils, WashingMachine, HeartHandshake];
 const mealIcons = [Sunrise, Sun, Sunset, Moon];
+
+function formatPrice(amount: number) {
+  return `₹${amount.toLocaleString("en-IN")}`;
+}
 
 export default function Facilities() {
   const { language } = useLanguage();
@@ -53,6 +57,7 @@ export default function Facilities() {
             {[
               { href: "#residential-facilities", label: text.title },
               { href: "#eligibility", label: text.eligibility },
+              { href: "#pricing", label: text.pricing },
               { href: "#weekly-menu", label: text.menu },
               { href: "#meal-timings", label: text.meals },
             ].map((item) => (
@@ -114,6 +119,73 @@ export default function Facilities() {
         </Container>
       </section>
 
+      <section id="pricing" aria-labelledby="pricing-title" className="scroll-mt-8 pt-12 sm:pt-16 lg:pt-20">
+        <Container>
+          <div className="mb-8">
+            <h2 id="pricing-title" className="font-secondary font-normal text-primary">{text.pricingTitle}</h2>
+            <p className="mt-4 text-sm text-text-secondary">{text.pricingPerPerson}</p>
+          </div>
+
+          <div className="hidden overflow-hidden rounded-xl border border-border lg:block">
+            <table className="w-full text-left text-sm">
+              <caption className="sr-only">{text.pricingTitle}</caption>
+              <thead className="bg-primary text-white">
+                <tr>
+                  <th scope="col" className="px-5 py-5 font-medium">{text.roomType}</th>
+                  <th scope="col" className="px-5 py-5 font-medium">{text.accommodation}</th>
+                  <th scope="col" className="px-5 py-5 font-medium">{text.roomFee}</th>
+                  <th scope="col" className="px-5 py-5 font-medium">{text.maintenance}</th>
+                  <th scope="col" className="px-5 py-5 font-medium">{text.monthlyTotal}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {roomPricing.map((room) => (
+                  <tr key={room.roomType.en}>
+                    <th scope="row" className="px-5 py-6 font-medium text-primary">{room.roomType[language]}</th>
+                    <td className="px-5 py-6 text-text-secondary">{room.accommodation[language]}</td>
+                    <td className="px-5 py-6 whitespace-nowrap text-text-secondary tabular-nums">{formatPrice(room.roomFee)}</td>
+                    <td className="px-5 py-6 whitespace-nowrap text-text-secondary tabular-nums">{formatPrice(room.maintenance)}</td>
+                    <td className="bg-primary-light px-5 py-6 text-lg font-semibold whitespace-nowrap text-primary tabular-nums">{formatPrice(room.total)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:hidden">
+            {roomPricing.map((room, index) => (
+              <article key={room.roomType.en} aria-labelledby={`room-${index}`} className="overflow-hidden rounded-xl border border-border">
+                <div className="bg-primary-light px-5 py-4">
+                  <h3 id={`room-${index}`} className="text-lg font-semibold text-primary">{room.roomType[language]}</h3>
+                  <p className="mt-1 text-sm text-text-secondary">{room.accommodation[language]}</p>
+                </div>
+                <dl className="space-y-3 p-5 text-sm">
+                  <div className="flex items-start justify-between gap-4">
+                    <dt className="text-text-secondary">{text.roomFee}</dt>
+                    <dd className="whitespace-nowrap text-primary tabular-nums">{formatPrice(room.roomFee)}</dd>
+                  </div>
+                  <div className="flex items-start justify-between gap-4">
+                    <dt className="text-text-secondary">{text.maintenance}</dt>
+                    <dd className="whitespace-nowrap text-primary tabular-nums">{formatPrice(room.maintenance)}</dd>
+                  </div>
+                  <div className="flex items-start justify-between gap-4 border-t border-border pt-4 font-semibold text-primary">
+                    <dt>{text.monthlyTotal}</dt>
+                    <dd className="text-xl whitespace-nowrap tabular-nums">{formatPrice(room.total)}</dd>
+                  </div>
+                </dl>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-6">
+            <h3 className="text-sm font-semibold text-primary">{text.pricingInfo}</h3>
+            <ul className="mt-3 list-disc space-y-2 pl-4 text-xs leading-6 text-text-secondary">
+              {pricingNotes.map((note) => <li key={note.en}>{note[language]}</li>)}
+            </ul>
+          </div>
+        </Container>
+      </section>
+
       <section id="weekly-menu" aria-labelledby="weekly-menu-title" className="scroll-mt-8 pt-12 pb-6 sm:pt-16 sm:pb-8 lg:pt-20">
         <Container>
           <div className="mb-8 max-w-2xl">
@@ -136,13 +208,11 @@ export default function Facilities() {
                 {weeklyMenu.map((day) => (
                   <tr key={day.day.en} className="even:bg-surface-alt">
                     <th scope="row" className="px-5 py-6 align-top font-semibold text-primary">{day.day[language]}</th>
-                    {day.breakfast ? mealTimes.map((meal) => (
+                    {mealTimes.map((meal) => (
                       <td key={meal.key} className="px-5 py-6 align-top leading-7 break-words text-text-secondary">
-                        {day[meal.key]?.[language]}
+                        {day[meal.key][language]}
                       </td>
-                    )) : (
-                      <td colSpan={4} className="px-5 py-6 text-text-secondary">{text.menuPending}</td>
-                    )}
+                    ))}
                   </tr>
                 ))}
               </tbody>
@@ -155,18 +225,14 @@ export default function Facilities() {
                 <h3 id={`menu-${day.day.en}`} className="bg-primary-light px-4 py-3 text-base font-semibold text-primary">
                   {day.day[language]}
                 </h3>
-                {day.breakfast ? (
-                  <dl className="divide-y divide-border px-4">
-                    {mealTimes.map((meal) => (
-                      <div key={meal.key} className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-3 py-3">
-                        <dt className="max-w-16 text-xs leading-6 font-medium text-primary">{meal.label[language]}</dt>
-                        <dd className="text-sm leading-6 break-words text-text-secondary">{day[meal.key]?.[language]}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                ) : (
-                  <p className="px-4 py-5 text-sm leading-6 text-text-secondary">{text.menuPending}</p>
-                )}
+                <dl className="divide-y divide-border px-4">
+                  {mealTimes.map((meal) => (
+                    <div key={meal.key} className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-3 py-3">
+                      <dt className="max-w-16 text-xs leading-6 font-medium text-primary">{meal.label[language]}</dt>
+                      <dd className="text-sm leading-6 break-words text-text-secondary">{day[meal.key][language]}</dd>
+                    </div>
+                  ))}
+                </dl>
               </article>
             ))}
           </div>
@@ -177,7 +243,7 @@ export default function Facilities() {
 
       <section id="meal-timings" aria-labelledby="meal-timings-title" className="scroll-mt-8 bg-background pt-4 pb-10 sm:pt-6 sm:pb-12">
         <Container>
-          <h2 id="meal-timings-title" className="font-secondary text-3xl font-normal text-primary sm:text-4xl">
+          <h2 id="meal-timings-title" className="font-secondary font-normal text-primary">
             {text.meals}
           </h2>
           <dl className="mt-5 grid gap-x-8 sm:mt-8 sm:grid-cols-2 sm:gap-y-6 lg:grid-cols-4">

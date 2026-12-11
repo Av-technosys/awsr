@@ -42,16 +42,18 @@ export function Header() {
           <p className="hidden md:block">
             {hindi ? `${site.organisationHi} की एक पहल` : `An initiative of ${site.organisation}`}
           </p>
-          <a
-            href={site.phones[0].href}
-            className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-sm hover:underline focus-visible:outline-white"
-          >
-            <Phone aria-hidden="true" className="size-3.5 shrink-0" />
-            <span className="whitespace-nowrap">{site.phones[0].label}</span>
+          <div className="flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-1 md:w-auto md:justify-start">
+            <a
+              href={site.phones[0].href}
+              className="inline-flex items-center gap-2 rounded-sm whitespace-nowrap hover:underline focus-visible:outline-white"
+            >
+              <Phone aria-hidden="true" className="size-3.5 shrink-0" />
+              {site.phones[0].label}
+            </a>
             <span className="border-l border-white/25 pl-3 whitespace-nowrap text-white/80">
               {hindi ? "जयपुर, राजस्थान" : "Jaipur, Rajasthan"}
             </span>
-          </a>
+          </div>
         </Container>
       </div>
 
