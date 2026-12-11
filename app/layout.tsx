@@ -3,6 +3,7 @@ import { config } from "@fortawesome/fontawesome-svg-core";
 import "@fortawesome/fontawesome-svg-core/styles.css";
 import { Hind, Lora, Mukta, Plus_Jakarta_Sans } from "next/font/google";
 import { MotionProvider } from "@/components/providers/motion-provider";
+import { LanguageProvider } from "@/components/providers/language-provider";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -47,7 +48,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${englishPrimary.variable} ${englishSecondary.variable} ${hindiPrimary.variable} ${hindiSecondary.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <MotionProvider>{children}</MotionProvider>
+        <LanguageProvider>
+          <MotionProvider>{children}</MotionProvider>
+        </LanguageProvider>
       </body>
     </html>
   );
