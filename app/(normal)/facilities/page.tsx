@@ -40,12 +40,12 @@ export default function Facilities() {
             <span aria-hidden="true">/</span>
             <span aria-current="page" className="text-primary">{text.title}</span>
           </nav>
-          <div className="mt-10 grid gap-7 lg:mt-16 lg:grid-cols-2 lg:items-end lg:gap-16">
+          <div className="mt-10 grid gap-7 lg:mt-12 lg:grid-cols-2 lg:items-center lg:gap-16">
             <div>
               <p className="text-xs font-medium tracking-widest text-secondary uppercase">
                 {language === "hi" ? site.nameHi : site.name}
               </p>
-              <h1 className="mt-4 font-secondary text-5xl leading-tight font-normal text-primary sm:text-7xl lg:text-8xl">
+              <h1 className="mt-4 font-secondary font-normal text-primary">
                 {text.title}
               </h1>
             </div>
