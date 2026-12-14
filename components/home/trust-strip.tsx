@@ -81,7 +81,7 @@ export function TrustStrip() {
   return (
     <section
       aria-label={language === "hi" ? "मुख्य सुविधाएँ" : "Key residence highlights"}
-      className="overflow-hidden border-y border-border bg-primary py-5 text-text-inverse sm:py-6"
+      className="overflow-hidden border-y border-border bg-primary py-3 text-text-inverse sm:py-3.5"
     >
       <div className="animate-marquee flex w-max items-center hover:[animation-play-state:paused]">
         <StripGroup language={language} />
