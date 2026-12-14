@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight, Building2, MapPin, Phone } from "lucide-react";
 import { EnquiryForm } from "@/components/contact/enquiry-form";
+import { FaqSection } from "@/components/faq/faq-section";
 import { useLanguage } from "@/components/providers/language-provider";
 import { Container } from "@/components/ui/container";
 import { site } from "@/lib/site";
@@ -30,12 +31,12 @@ export default function Contact() {
             </span>
           </nav>
 
-          <div className="mt-10 grid gap-7 lg:mt-16 lg:grid-cols-2 lg:items-end lg:gap-16">
+          <div className="mt-10 grid gap-7 lg:mt-12 lg:grid-cols-2 lg:items-center lg:gap-16">
             <div>
               <p className="text-xs font-medium tracking-widest text-secondary uppercase">
                 {hindi ? site.nameHi : site.name}
               </p>
-              <h1 className="mt-4 font-secondary text-5xl leading-tight font-normal text-primary sm:text-7xl lg:text-8xl">
+              <h1 className="mt-4 font-secondary font-normal text-primary">
                 {text.title}
               </h1>
             </div>
@@ -173,6 +174,8 @@ export default function Contact() {
           </div>
         </Container>
       </section>
+
+      <FaqSection />
     </main>
   );
 }
