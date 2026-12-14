@@ -118,7 +118,7 @@ export function FaqSection() {
   return (
     <section
       aria-labelledby="faq-title"
-      className="border-t border-border py-12 sm:py-16 lg:py-20"
+      className="py-12 sm:py-16 lg:py-20"
     >
       <Container className="grid gap-8 lg:grid-cols-12 lg:gap-14">
         <div className="min-w-0 lg:col-span-5">
@@ -159,7 +159,7 @@ export function FaqSection() {
           collapsible
           value={openItem}
           onValueChange={setOpenItem}
-          className="divide-y divide-border border-y border-border lg:col-span-7"
+          className="divide-y divide-border lg:col-span-7"
         >
           {faqs.map((faq, index) => {
             const value = `faq-${index}`;

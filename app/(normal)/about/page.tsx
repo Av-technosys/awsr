@@ -73,6 +73,7 @@ export default function About() {
             className="mt-10 flex flex-wrap gap-x-8 gap-y-2 border-t border-border pt-5 lg:mt-12"
           >
             {[
+              { href: "#foundation", label: text.foundationLabel },
               { href: "#vision", label: text.visionLabel },
               { href: "#mission", label: text.missionLabel },
               { href: "#gallery", label: text.galleryLabel },
@@ -87,6 +88,39 @@ export default function About() {
               </a>
             ))}
           </nav>
+        </Container>
+      </section>
+
+      <section
+        id="foundation"
+        aria-labelledby="foundation-title"
+        className="scroll-mt-8 border-b border-border py-12 sm:py-16 lg:py-20"
+      >
+        <Container className="grid gap-8 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
+            <p className="text-xs font-medium tracking-widest text-secondary uppercase">
+              {text.foundationLabel}
+            </p>
+            <h2
+              id="foundation-title"
+              className="mt-4 font-secondary font-normal text-primary"
+            >
+              {text.foundationTitle}
+            </h2>
+          </div>
+
+          <div className="space-y-5 lg:col-span-7">
+            {text.foundationParagraphs.map((paragraph) => (
+              <p key={paragraph} className="text-sm leading-7 text-text-secondary">
+                {paragraph}
+              </p>
+            ))}
+            <blockquote className="border-l-2 border-secondary bg-section-bg px-5 py-4 font-secondary text-lg leading-8 text-primary sm:px-6 sm:text-xl">
+              <span className="mr-2 text-secondary">“</span>
+              {text.foundationBelief}
+              <span className="ml-1 text-secondary">”</span>
+            </blockquote>
+          </div>
         </Container>
       </section>
 
@@ -170,6 +204,60 @@ export default function About() {
                   className="mt-1 size-5 shrink-0 text-secondary"
                 />
                 {item[language]}
+              </li>
+            ))}
+          </ul>
+          <div className="border-t border-border pt-5 lg:col-span-12 lg:grid lg:grid-cols-12 lg:gap-16">
+            <p className="text-xs font-medium tracking-widest text-secondary uppercase lg:col-span-5">
+              {text.supportersLabel}
+            </p>
+            <p className="mt-3 text-sm leading-7 text-text-secondary lg:col-span-7 lg:mt-0">
+              {text.supporters}
+            </p>
+          </div>
+        </Container>
+      </section>
+
+      <section
+        id="campus"
+        aria-labelledby="campus-title"
+        className="scroll-mt-8 py-12 sm:py-16 lg:py-20"
+      >
+        <Container className="grid gap-8 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
+            <p className="text-xs font-medium tracking-widest text-secondary uppercase">
+              {text.campusLabel}
+            </p>
+            <h2 id="campus-title" className="mt-4 font-secondary font-normal text-primary">
+              {text.campusTitle}
+            </h2>
+            <p className="mt-5 max-w-md text-sm leading-7 text-text-secondary">
+              {text.campusIntroduction}
+            </p>
+            <div className="mt-8 border-t border-border pt-5">
+              <p className="text-xs font-medium tracking-widest text-secondary uppercase">
+                {language === "hi" ? "प्रस्तावित स्थान" : "Proposed location"}
+              </p>
+              <p className="mt-3 font-secondary text-2xl text-primary">
+                {text.campusLocation}
+              </p>
+              <p className="mt-2 text-sm leading-7 text-text-secondary">
+                {text.campusLocationNote}
+              </p>
+            </div>
+          </div>
+
+          <ul className="self-start divide-y divide-border border-y border-border lg:col-span-7">
+            {text.campusFeatures.map((feature) => (
+              <li
+                key={feature}
+                className="flex items-start gap-4 py-5 text-base font-medium leading-7 text-primary"
+              >
+                <Check
+                  aria-hidden="true"
+                  className="mt-1 size-5 shrink-0 text-secondary"
+                />
+                {feature}
               </li>
             ))}
           </ul>

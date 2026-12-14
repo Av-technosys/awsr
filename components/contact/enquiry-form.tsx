@@ -68,6 +68,7 @@ const labels = {
     errPhoneRequired: "Please enter a contact phone number.",
     errPhoneValid: "Please enter a valid 10-digit phone number.",
     errEmail: "Please enter a valid email address or leave it blank.",
+    errSend: "Your enquiry could not be sent. Please try again or call the residence office.",
   },
   hi: {
     name: "पूरा नाम",
@@ -96,6 +97,7 @@ const labels = {
     errPhoneRequired: "कृपया संपर्क फ़ोन नंबर दर्ज करें।",
     errPhoneValid: "कृपया मान्य 10-अंकीय फ़ोन नंबर दर्ज करें।",
     errEmail: "कृपया मान्य ईमेल पता दर्ज करें या इसे खाली छोड़ें।",
+    errSend: "आपकी पूछताछ नहीं भेजी जा सकी। कृपया दोबारा प्रयास करें या कार्यालय में कॉल करें।",
   },
 };
 
@@ -117,6 +119,7 @@ export function EnquiryForm() {
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState<EnquiryValues | null>(null);
+  const [submitError, setSubmitError] = useState(false);
 
   function validate(current: EnquiryValues): FormErrors {
     const nextErrors: FormErrors = {};
@@ -146,7 +149,7 @@ export function EnquiryForm() {
     }
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const nextErrors = validate(values);
 
@@ -156,10 +159,20 @@ export function EnquiryForm() {
     }
 
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+    setSubmitError(false);
+    try {
+      const response = await fetch("/api/enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      });
+      if (!response.ok) throw new Error("Enquiry failed");
       setSubmitted({ ...values });
-    }, 300);
+    } catch {
+      setSubmitError(true);
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   function handleReset() {
@@ -352,6 +365,11 @@ export function EnquiryForm() {
           {isSubmitting ? t.submitting : t.submit}
         </Button>
       </div>
+      {submitError && (
+        <p role="alert" className="rounded-lg border border-error/20 bg-error-bg/60 px-4 py-3 text-sm leading-6 text-error">
+          {t.errSend}
+        </p>
+      )}
     </form>
   );
 }
