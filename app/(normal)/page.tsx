@@ -130,10 +130,10 @@ export default function Home() {
             </div>
           </div>
           <div className="space-y-6 lg:col-span-7">
-            <p className="text-base leading-8 text-text-secondary sm:text-lg">
+            <p className="text-base leading-8 text-text-secondary">
               {about.introduction}
             </p>
-            <p className="border-t border-border pt-6 font-secondary text-lg leading-8 text-primary sm:text-xl">
+            <p className="border-t border-border pt-6 text-base leading-8 text-text-secondary">
               {about.visionText}
             </p>
           </div>
