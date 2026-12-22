@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { site } from "@/lib/site";
 import { useLanguage } from "@/components/providers/language-provider";
 
-export function Logo({ className, compact = false }: { className?: string; compact?: boolean }) {
+export function Logo({ className, compact = false, inverse = false }: { className?: string; compact?: boolean; inverse?: boolean }) {
   const { language } = useLanguage();
   const hindi = language === "hi";
 
@@ -27,7 +27,7 @@ export function Logo({ className, compact = false }: { className?: string; compa
           className="absolute -top-[66.74%] -left-[53.85%] h-auto w-[207.45%] max-w-none"
         />
       </span>
-      <span className={cn("min-w-0 font-secondary text-[1.05rem] leading-snug font-medium text-primary sm:text-lg", compact && "hidden sm:block")}>
+      <span className={cn("min-w-0 font-secondary text-[1.05rem] leading-snug font-medium transition-colors duration-300 sm:text-lg", inverse ? "text-white" : "text-primary", compact && "hidden sm:block")}>
         {hindi ? "अग्रवाल विमेन्स" : "Agarwal Women’s"}
         <span className="block">{hindi ? "स्कॉलर्स रेज़िडेंसी" : "Scholars Residency"}</span>
       </span>

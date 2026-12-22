@@ -92,15 +92,36 @@ export const pricingNotes = [
 ];
 
 export const eligibility = [
-  { en: "IAS, RAS, RPS and other civil services", hi: "IAS, RAS, RPS और अन्य सिविल सेवाएँ" },
-  { en: "CA, CS, CMA and MBA", hi: "CA, CS, CMA और MBA" },
-  { en: "NEET, JEE and medical education", hi: "NEET, JEE और चिकित्सा शिक्षा" },
-  { en: "Engineering, technical and vocational courses", hi: "इंजीनियरिंग, तकनीकी और व्यावसायिक पाठ्यक्रम" },
-  { en: "Higher education and other prestigious competitive exams", hi: "उच्च शिक्षा और अन्य प्रतिष्ठित प्रतियोगी परीक्षाएँ" },
+  {
+    title: { en: "Civil services", hi: "सिविल सेवाएँ" },
+    en: "IAS, RAS, RPS and other civil services",
+    hi: "IAS, RAS, RPS और अन्य सिविल सेवाएँ",
+  },
+  {
+    title: { en: "Commerce & management", hi: "वाणिज्य और प्रबंधन" },
+    en: "CA, CS, CMA and MBA",
+    hi: "CA, CS, CMA और MBA",
+  },
+  {
+    title: { en: "Medical & entrance exams", hi: "चिकित्सा और प्रवेश परीक्षाएँ" },
+    en: "NEET, JEE and medical education",
+    hi: "NEET, JEE और चिकित्सा शिक्षा",
+  },
+  {
+    title: { en: "Technical education", hi: "तकनीकी शिक्षा" },
+    en: "Engineering, technical and vocational courses",
+    hi: "इंजीनियरिंग, तकनीकी और व्यावसायिक पाठ्यक्रम",
+  },
+  {
+    title: { en: "Further studies", hi: "उच्च अध्ययन" },
+    en: "Higher education and other prestigious competitive exams",
+    hi: "उच्च शिक्षा और अन्य प्रतिष्ठित प्रतियोगी परीक्षाएँ",
+  },
 ];
 
 export const facilities = [
   {
+    image: "/Facilities/Safety & supervision.png",
     title: { en: "Safety & supervision", hi: "सुरक्षा और देखरेख" },
     description: {
       en: "The residence brochure describes 24×7 CCTV surveillance, controlled entry arrangements and supervision by resident women wardens. It also mentions a process for informing guardians when a student arrives.",
@@ -108,6 +129,7 @@ export const facilities = [
     },
   },
   {
+    image: "/Facilities/Study environment.png",
     title: { en: "Study environment", hi: "पढ़ाई का वातावरण" },
     description: {
       en: "A quiet atmosphere, Wi-Fi and study arrangements are intended to help residents focus on their studies and prepare for academic and competitive examinations.",
@@ -115,6 +137,7 @@ export const facilities = [
     },
   },
   {
+    image: "/Facilities/Accommodation.png",
     title: { en: "Accommodation", hi: "आवास व्यवस्था" },
     description: {
       en: "Accommodation arrangements may include AC rooms, beds, clean bedding, cupboards and other essentials, depending on room category and availability.",
@@ -122,6 +145,7 @@ export const facilities = [
     },
   },
   {
+    image: "/Facilities/Meals & drinking water.png",
     title: { en: "Meals & drinking water", hi: "भोजन और पीने का पानी" },
     description: {
       en: "Breakfast, lunch, evening snacks and dinner are provided according to the displayed schedule, along with RO drinking water.",
@@ -129,6 +153,7 @@ export const facilities = [
     },
   },
   {
+    image: "/Facilities/Daily-use facilities.png",
     title: { en: "Daily-use facilities", hi: "दैनिक उपयोग की सुविधाएँ" },
     description: {
       en: "Common-use facilities may include a washing machine, refrigerator and other available amenities.",
@@ -136,6 +161,7 @@ export const facilities = [
     },
   },
   {
+    image: "/Facilities/Student support.png",
     title: { en: "Student support", hi: "छात्रा सहायता" },
     description: {
       en: "Resident women wardens provide regular supervision and may communicate with guardians when required.",
