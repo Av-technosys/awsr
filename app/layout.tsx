@@ -4,6 +4,7 @@ import "@fortawesome/fontawesome-svg-core/styles.css";
 import { Hind, Lora, Mukta, Plus_Jakarta_Sans } from "next/font/google";
 import { MotionProvider } from "@/components/providers/motion-provider";
 import { LanguageProvider } from "@/components/providers/language-provider";
+import { ToastProvider } from "@/components/providers/toast-provider";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -49,7 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <LanguageProvider>
-          <MotionProvider>{children}</MotionProvider>
+          <MotionProvider><ToastProvider>{children}</ToastProvider></MotionProvider>
         </LanguageProvider>
       </body>
     </html>

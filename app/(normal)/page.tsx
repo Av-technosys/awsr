@@ -84,7 +84,7 @@ export default function Home() {
                   <ImagePreview
                     src={facility.image}
                     alt={facility.title[language]}
-                    sizes="(min-width: 1280px) 384px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    sizes="(min-width: 1280px) 379px, (min-width: 768px) 33vw, (min-width: 640px) 576px, calc(100vw - 2rem)"
                     className="mb-5 aspect-[4/3] rounded-lg border border-border bg-section-bg"
                   />
                   <div className="mb-4 flex items-center justify-center gap-3">

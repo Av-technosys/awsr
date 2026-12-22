@@ -85,7 +85,7 @@ export function Footer({ year }: { year: number }) {
             <h2 className="text-xs font-semibold tracking-widest text-primary uppercase">
               {hindi ? "संपर्क करें" : "Get in touch"}
             </h2>
-            <div className="mt-2 grid grid-cols-2 gap-x-3 md:mt-5 md:block md:space-y-1">
+            <div className="mt-2 grid grid-cols-1 gap-x-3 min-[360px]:grid-cols-2 md:mt-5 md:block md:space-y-1">
               {site.phones.map((phone) => (
                 <a
                   key={phone.href}

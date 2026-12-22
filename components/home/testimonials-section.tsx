@@ -72,7 +72,7 @@ function TestimonialVideo({ src, label }: { src: string; label: string }) {
       loop
       playsInline
       preload="metadata"
-      className="aspect-[9/16] w-full rounded-xl bg-primary object-contain"
+      className="aspect-[9/16] h-auto w-full max-w-full rounded-xl bg-primary object-contain"
     >
       <a href={src}>{label}</a>
     </video>
@@ -102,7 +102,7 @@ export function TestimonialsSection() {
           role="region"
           aria-roledescription={hindi ? "कैरोसेल" : "carousel"}
           aria-label={hindi ? "छात्राओं के अनुभव" : "Student testimonials"}
-          className="mx-auto mt-8 grid max-w-6xl items-center gap-6 md:grid-cols-2 md:gap-x-10 lg:mt-12 lg:gap-x-16"
+          className="mx-auto mt-8 grid min-w-0 max-w-6xl grid-cols-1 items-center gap-6 md:grid-cols-2 md:gap-x-10 lg:mt-12 lg:gap-x-16"
         >
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
@@ -127,7 +127,7 @@ export function TestimonialsSection() {
                   <span className="sr-only">{testimonial.quote[language]}</span>
                   <span aria-hidden="true">
                     {testimonial.quote[language].split(" ").map((word, index) => (
-                      <span key={index} className="inline-block whitespace-nowrap">
+                      <span key={index} className="inline-block max-w-full break-words">
                         <motion.span
                           custom={index}
                           variants={reducedMotion ? reducedFade : dissolve}
