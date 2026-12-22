@@ -102,7 +102,7 @@ export function TestimonialsSection() {
           role="region"
           aria-roledescription={hindi ? "कैरोसेल" : "carousel"}
           aria-label={hindi ? "छात्राओं के अनुभव" : "Student testimonials"}
-          className="mx-auto mt-8 grid min-w-0 max-w-6xl grid-cols-1 items-center gap-6 md:grid-cols-2 md:gap-x-10 lg:mt-12 lg:gap-x-16"
+          className="mx-auto mt-8 grid min-w-0 max-w-6xl grid-cols-1 items-center gap-6 md:grid-cols-2 md:gap-x-10 lg:mt-12 lg:grid-cols-[27.5rem_minmax(0,1fr)] lg:gap-x-12"
         >
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
@@ -119,7 +119,7 @@ export function TestimonialsSection() {
                 <TestimonialVideo src={testimonial.video} label={hindi ? "छात्रा का वीडियो अनुभव" : "Student video testimonial"} />
               </motion.div>
 
-              <figure className="relative order-3 col-start-1 row-start-2 min-w-0 px-1 md:col-start-2 md:row-start-1 md:px-0">
+              <figure className="relative order-3 col-start-1 row-start-2 w-full min-w-0 max-w-xl justify-self-center px-1 md:col-start-2 md:row-start-1 md:px-0">
                 <motion.span aria-hidden="true" variants={fadeVariants} className="block h-16 font-secondary text-8xl leading-none text-secondary">
                   “
                 </motion.span>
@@ -161,7 +161,7 @@ export function TestimonialsSection() {
                     </span>
                   )}
                 </blockquote>
-                <motion.figcaption variants={fadeVariants} className="mt-8 flex items-center gap-4">
+                <motion.figcaption variants={fadeVariants} className="mt-8 flex items-center justify-end gap-4 text-right">
                   <span aria-hidden="true" className="h-px w-10 bg-secondary" />
                   <div>
                     <span className="block text-base font-semibold text-primary">{testimonial.name[language]}</span>
