@@ -79,7 +79,7 @@ export function Header() {
         </Container>
       </div>
 
-      <Container className="flex min-h-24 items-center justify-between gap-2 py-4 sm:gap-4 lg:min-h-28">
+      <Container className="flex min-h-24 items-center justify-between gap-2 py-4 sm:gap-4 sm:py-3 lg:min-h-28 lg:py-4">
         <Logo compact inverse={transparent} />
 
         <nav aria-label="Main navigation" className="hidden items-center gap-6 lg:flex xl:gap-8">

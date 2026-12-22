@@ -28,9 +28,9 @@ export function ImagePreview({ src, alt, sizes, className }: ImagePreviewProps) 
       </DialogTrigger>
       <DialogContent
         aria-describedby={undefined}
-        className="max-h-[calc(100dvh-2rem)] overflow-y-auto p-4 sm:max-w-5xl sm:p-6"
+        className="max-h-[calc(100dvh-2rem)] overflow-y-auto p-4 sm:max-w-[min(64rem,calc(100vw-2rem))] sm:p-6"
       >
-        <DialogTitle className="pr-10 font-secondary text-xl font-medium text-primary">
+        <DialogTitle className="min-w-0 pr-10 font-secondary text-xl font-medium break-words text-primary">
           {alt}
         </DialogTitle>
         <div className="relative h-[60dvh] w-full sm:h-[min(70dvh,48rem)]">

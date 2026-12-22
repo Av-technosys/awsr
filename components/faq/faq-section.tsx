@@ -159,7 +159,7 @@ export function FaqSection() {
           collapsible
           value={openItem}
           onValueChange={setOpenItem}
-          className="divide-y divide-border lg:col-span-7"
+          className="min-w-0 divide-y divide-border lg:col-span-7"
         >
           {faqs.map((faq, index) => {
             const value = `faq-${index}`;
@@ -168,15 +168,15 @@ export function FaqSection() {
             return (
               <AccordionItem key={faq.question.en} value={value} className="border-border">
                 <AccordionTrigger className="min-h-16 items-center py-5 text-left hover:no-underline [&>svg]:size-4 [&>svg]:text-primary">
-                  <span className="flex items-baseline gap-4 pr-2">
+                  <span className="flex min-w-0 items-baseline gap-4 pr-2">
                     <span
                       aria-hidden="true"
-                      className="text-xs font-medium tracking-widest text-secondary tabular-nums"
+                      className="shrink-0 text-xs font-medium tracking-widest text-secondary tabular-nums"
                     >
                       0{index + 1}
                     </span>
                     <span
-                      className={`font-secondary text-base leading-7 font-medium transition-colors sm:text-lg ${
+                      className={`min-w-0 break-words font-secondary text-base leading-7 font-medium transition-colors sm:text-lg ${
                         isOpen ? "text-secondary" : "text-primary hover:text-secondary"
                       }`}
                     >

@@ -167,7 +167,7 @@ export default function Contact() {
               <h2 className="mt-4 font-secondary font-normal text-primary">
                 {text.enquiryTitle}
               </h2>
-              <div className="mt-8 flex-1 rounded-xl border border-border bg-surface p-6 sm:p-8">
+              <div className="mt-8 flex-1">
                 <EnquiryForm />
               </div>
             </div>
