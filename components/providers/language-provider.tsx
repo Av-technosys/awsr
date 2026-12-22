@@ -11,7 +11,7 @@ type LanguageContext = {
 const LanguageContext = createContext<LanguageContext | null>(null);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguage] = useState<Language>("en");
+  const [language, setLanguage] = useState<Language>("hi");
 
   function toggleLanguage() {
     const next = language === "en" ? "hi" : "en";
