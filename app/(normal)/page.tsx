@@ -27,7 +27,7 @@ export default function Home() {
 
   return (
     <main lang={language}>
-      <section className="relative isolate -mt-24 overflow-hidden bg-primary lg:-mt-28">
+      <section className="relative isolate -mt-20 overflow-hidden bg-primary sm:-mt-24 lg:-mt-28">
         <Image
           src="/Home/Agarwal Women’s Residency Banner.png"
           alt=""
@@ -41,20 +41,20 @@ export default function Home() {
           className="pointer-events-none absolute inset-0 z-10"
           style={{ backgroundColor: "rgba(0, 0, 0, 0.60)" }}
         />
-        <Container className="relative z-20 flex min-h-[616px] items-center justify-center pt-40 pb-16 sm:min-h-[656px] sm:pt-44 sm:pb-20 lg:min-h-[max(712px,calc(36.364vw+112px))] lg:pt-52 lg:pb-24">
+        <Container className="relative z-20 flex items-center justify-center pt-26 pb-8 sm:min-h-[656px] sm:pt-44 sm:pb-20 lg:min-h-[max(712px,calc(36.364vw+112px))] lg:pt-52 lg:pb-24">
           <div className="mx-auto w-full min-w-0 max-w-5xl text-center">
             <p className="mx-auto max-w-2xl text-xs leading-6 font-medium tracking-widest text-balance text-white/85 uppercase">
               {hindi ? "श्री अग्रसेन प्रोग्रेसिव फाउंडेशन, जयपुर की एक पहल" : "An initiative of Shri Agrasen Progressive Foundation, Jaipur"}
             </p>
-            <h1 className="mt-5 font-secondary font-semibold text-balance text-white">
+            <h1 className="mt-4 font-secondary text-[2rem] leading-tight font-semibold text-balance text-white sm:mt-5 sm:text-h1">
               {hindi ? "जयपुर में महिला छात्राओं के लिए सुरक्षित और पढ़ाई पर केंद्रित आवास" : "A Safe, Study-Focused Home for Women Scholars in Jaipur"}
             </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-pretty text-white/85">
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-pretty text-white/85 sm:mt-6 sm:text-base sm:leading-8">
               {hindi
                 ? "आरामदायक कमरे, पौष्टिक भोजन और सुरक्षित, शांत वातावरण, ताकि आप अपनी पढ़ाई और लक्ष्यों पर ध्यान दे सकें।"
                 : "Comfortable rooms, wholesome meals, and a secure, quiet environment, so you can focus on your studies and your goals."}
             </p>
-            <div className="mx-auto mt-8 flex max-w-sm flex-col justify-center gap-3 sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center">
+            <div className="mx-auto mt-6 flex max-w-sm flex-col justify-center gap-2 sm:mt-8 sm:max-w-none sm:gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <ButtonLink href="/contact" variant="secondary" size="lg" className="sm:min-w-44">
                 {contact.sendEnquiry}
                 <ArrowUpRight aria-hidden="true" className="size-4" />

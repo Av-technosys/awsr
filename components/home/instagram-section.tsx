@@ -63,7 +63,7 @@ export function InstagramSection() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${post.title[language]} — ${hindi ? "इंस्टाग्राम पर देखें (नए टैब में)" : "View on Instagram (opens in a new tab)"}`}
-              className="relative block aspect-[4/5] min-w-0 overflow-hidden rounded-md bg-section-bg transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary motion-reduce:transform-none"
+              className="relative block aspect-[4/5] min-w-0 overflow-hidden rounded-md bg-section-bg shadow-md transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary motion-reduce:transform-none"
             >
               <Image
                 src={post.image}

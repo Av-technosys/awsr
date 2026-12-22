@@ -20,6 +20,18 @@ const reducedFade: Variants = {
   exit: { opacity: 0, transition: { duration: 0.15 } },
 };
 
+const cardSlide: Variants = {
+  hidden: (direction: number) => ({ opacity: 0, x: direction * 40, scale: 0.98 }),
+  visible: {
+    opacity: 1, x: 0, scale: 1,
+    transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] },
+  },
+  exit: (direction: number) => ({
+    opacity: 0, x: direction * -40, scale: 0.98,
+    transition: { duration: 0.3, ease: [0.4, 0, 1, 1] },
+  }),
+};
+
 const dissolve: Variants = {
   hidden: { opacity: 0, y: 8, filter: "blur(4px)" },
   visible: (index: number) => ({
@@ -82,12 +94,14 @@ function TestimonialVideo({ src, label }: { src: string; label: string }) {
 export function TestimonialsSection() {
   const { language } = useLanguage();
   const [activeIndex, setActiveIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
   const reducedMotion = useReducedMotion();
   const hindi = language === "hi";
   const testimonial = testimonials[activeIndex];
   const fadeVariants = reducedMotion ? reducedFade : fade;
 
   function move(direction: number) {
+    setDirection(direction);
     setActiveIndex((index) => (index + direction + testimonials.length) % testimonials.length);
   }
 
@@ -102,24 +116,32 @@ export function TestimonialsSection() {
           role="region"
           aria-roledescription={hindi ? "कैरोसेल" : "carousel"}
           aria-label={hindi ? "छात्राओं के अनुभव" : "Student testimonials"}
-          className="mx-auto mt-8 grid min-w-0 max-w-6xl grid-cols-1 items-center gap-6 md:grid-cols-2 md:gap-x-10 lg:mt-12 lg:gap-x-16"
+          className="mx-auto mt-8 grid min-w-0 max-w-6xl grid-cols-1 items-center gap-6 md:grid-cols-2 md:gap-x-10 lg:mt-12 lg:grid-cols-[27.5rem_minmax(0,1fr)] lg:gap-x-12"
         >
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={`${activeIndex}-${language}`}
-              initial="hidden"
-              animate="visible"
-              exit="exit"
-              className="contents"
-            >
+          <div className="relative order-1 col-start-1 row-start-1 mx-auto aspect-[9/16] w-[calc(100%-5.5rem)] max-w-[300px] overflow-hidden rounded-xl bg-primary sm:max-w-[340px] md:ml-11 md:mr-auto">
+            <AnimatePresence initial={false} custom={direction}>
               <motion.div
-                variants={fadeVariants}
-                className="order-1 col-start-1 row-start-1 mx-auto w-[calc(100%-5.5rem)] max-w-[300px] sm:max-w-[340px] md:ml-11 md:mr-auto"
+                key={activeIndex}
+                custom={direction}
+                variants={reducedMotion ? reducedFade : cardSlide}
+                initial="hidden"
+                animate="visible"
+                exit="exit"
+                className="absolute inset-0"
               >
                 <TestimonialVideo src={testimonial.video} label={hindi ? "छात्रा का वीडियो अनुभव" : "Student video testimonial"} />
               </motion.div>
+            </AnimatePresence>
+          </div>
 
-              <figure className="relative order-3 col-start-1 row-start-2 min-w-0 px-1 md:col-start-2 md:row-start-1 md:px-0">
+          <figure className="relative order-3 col-start-1 row-start-2 w-full min-w-0 max-w-xl justify-self-center px-1 md:col-start-2 md:row-start-1 md:px-0">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={`${activeIndex}-${language}`}
+                initial="hidden"
+                animate="visible"
+                exit="exit"
+              >
                 <motion.span aria-hidden="true" variants={fadeVariants} className="block h-16 font-secondary text-8xl leading-none text-secondary">
                   “
                 </motion.span>
@@ -161,16 +183,16 @@ export function TestimonialsSection() {
                     </span>
                   )}
                 </blockquote>
-                <motion.figcaption variants={fadeVariants} className="mt-8 flex items-center gap-4">
+                <motion.figcaption variants={fadeVariants} className="mt-8 flex items-center justify-end gap-4 text-right">
                   <span aria-hidden="true" className="h-px w-10 bg-secondary" />
                   <div>
                     <span className="block text-base font-semibold text-primary">{testimonial.name[language]}</span>
                     <span className="mt-1 block text-sm text-text-secondary">{testimonial.role[language]}</span>
                   </div>
                 </motion.figcaption>
-              </figure>
-            </motion.div>
-          </AnimatePresence>
+              </motion.div>
+            </AnimatePresence>
+          </figure>
 
           <div className="pointer-events-none relative z-10 order-2 col-start-1 row-start-1 mx-auto aspect-[9/16] w-[calc(100%-5.5rem)] max-w-[300px] sm:max-w-[340px] md:ml-11 md:mr-auto">
             <Button variant="ghost" size="icon" onClick={() => move(-1)} aria-label={hindi ? "पिछला अनुभव" : "Previous testimonial"} className="pointer-events-auto absolute top-1/2 -left-1 -translate-x-full -translate-y-1/2 hover:bg-transparent hover:text-secondary active:bg-transparent">
