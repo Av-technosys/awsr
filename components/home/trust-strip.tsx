@@ -58,15 +58,15 @@ function StripGroup({
         return (
           <li
             key={item.label.en}
-            className="flex shrink-0 items-center gap-3.5 pr-10 sm:pr-14"
+            className="flex shrink-0 items-center gap-2.5 pr-10 sm:pr-14"
           >
-            <Icon aria-hidden="true" className="size-5 shrink-0 text-white/90" />
-            <span className="text-base font-medium whitespace-nowrap text-text-inverse sm:text-lg">
+            <Icon aria-hidden="true" className="size-4 shrink-0 text-white/90" />
+            <span className="text-sm font-medium whitespace-nowrap text-text-inverse sm:text-base">
               {item.label[language]}
             </span>
             <span
               aria-hidden="true"
-              className="ml-6 size-2 shrink-0 rounded-full bg-secondary sm:ml-10"
+              className="ml-6 size-1.5 shrink-0 rounded-full bg-secondary sm:ml-10"
             />
           </li>
         );
@@ -81,7 +81,7 @@ export function TrustStrip() {
   return (
     <section
       aria-label={language === "hi" ? "मुख्य सुविधाएँ" : "Key residence highlights"}
-      className="overflow-hidden border-y border-border bg-primary py-5 text-text-inverse sm:py-6"
+      className="overflow-hidden border-b border-border bg-primary py-3 text-text-inverse sm:py-3.5"
     >
       <div className="animate-marquee flex w-max items-center hover:[animation-play-state:paused]">
         <StripGroup language={language} />

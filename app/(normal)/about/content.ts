@@ -1,3 +1,5 @@
+import { facilities } from "../facilities/content";
+
 export const copy = {
   en: {
     home: "Home",
@@ -31,7 +33,7 @@ export const copy = {
     galleryLabel: "Gallery",
     galleryTitle: "Inside the residency",
     galleryIntroduction:
-      "Take a closer look at Agarwal Women’s Scholars Residency through photographs of the residence and its facilities. The gallery may include the building exterior, entrance, rooms, study spaces, dining area, common areas and Foundation activities.",
+      "Take a closer look at Agarwal Women’s Scholars Residency through photographs of the residence, rooms, study spaces, dining area and everyday facilities.",
     campusLabel: "Proposed campus",
     campusTitle: "Planned around students’ needs",
     campusIntroduction: "The proposed residential campus brings together comfortable accommodation, focused study and essential support.",
@@ -77,7 +79,7 @@ export const copy = {
     galleryLabel: "गैलरी",
     galleryTitle: "आवास की झलक",
     galleryIntroduction:
-      "आवास और इसकी सुविधाओं की तस्वीरों के माध्यम से अग्रवाल विमेन्स स्कॉलर्स रेज़िडेंसी को करीब से देखें। गैलरी में भवन का बाहरी भाग, प्रवेश द्वार, कमरे, अध्ययन कक्ष, भोजन क्षेत्र, सामान्य स्थान और फाउंडेशन की गतिविधियाँ शामिल हो सकती हैं।",
+      "आवास, कमरों, अध्ययन कक्ष, भोजन क्षेत्र और दैनिक सुविधाओं की तस्वीरों के माध्यम से अग्रवाल विमेन्स स्कॉलर्स रेज़िडेंसी को करीब से देखें।",
     campusLabel: "प्रस्तावित परिसर",
     campusTitle: "छात्राओं की आवश्यकताओं के अनुरूप",
     campusIntroduction: "प्रस्तावित आवासीय परिसर में आरामदायक आवास, एकाग्र अध्ययन और आवश्यक सुविधाओं का ध्यान रखा गया है।",
@@ -124,39 +126,8 @@ export const galleryCategories = [
     },
     image: "/about/residence.jpg",
   },
-  {
-    title: {
-      en: "Rooms and accommodation",
-      hi: "कमरे और आवास व्यवस्था",
-    },
-    image: "/about/residence.jpg",
-  },
-  {
-    title: {
-      en: "Study spaces and learning environment",
-      hi: "अध्ययन कक्ष और पढ़ाई का वातावरण",
-    },
-    image: "/about/residence.jpg",
-  },
-  {
-    title: {
-      en: "Dining area and meals",
-      hi: "भोजन क्षेत्र और भोजन व्यवस्था",
-    },
-    image: "/about/residence.jpg",
-  },
-  {
-    title: {
-      en: "Common areas and daily facilities",
-      hi: "सामान्य क्षेत्र और दैनिक सुविधाएँ",
-    },
-    image: "/about/residence.jpg",
-  },
-  {
-    title: {
-      en: "Foundation events and community initiatives",
-      hi: "फाउंडेशन के कार्यक्रम और सामुदायिक पहल",
-    },
-    image: "/about/residence.jpg",
-  },
+  ...facilities.map((facility) => ({
+    title: facility.title,
+    image: facility.image,
+  })),
 ];

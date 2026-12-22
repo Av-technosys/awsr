@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Languages, Menu, Phone } from "lucide-react";
@@ -17,14 +17,31 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { navigation, site } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
 const desktopNavigation = navigation.filter((item) => item.href !== "/contact");
+
+function subscribeToScroll(onChange: () => void) {
+  window.addEventListener("scroll", onChange, { passive: true });
+  return () => window.removeEventListener("scroll", onChange);
+}
+
+function getScrolled() {
+  return window.scrollY > 40;
+}
+
+function getServerScrolled() {
+  return false;
+}
 
 export function Header() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const { language, toggleLanguage } = useLanguage();
   const hindi = language === "hi";
+  const scrolled = useSyncExternalStore(subscribeToScroll, getScrolled, getServerScrolled);
+  const home = pathname === "/";
+  const transparent = home && !scrolled;
 
   useEffect(() => {
     const desktop = window.matchMedia("(min-width: 1024px)");
@@ -36,7 +53,12 @@ export function Header() {
   }, []);
 
   return (
-    <header className="border-b border-border bg-background">
+    <header className={cn(
+      "z-40 transition-[background-color,border-color,box-shadow] duration-300 motion-reduce:transition-none",
+      home ? "sticky top-0" : "relative border-b",
+      transparent ? "border-transparent bg-transparent" : "border-border bg-background",
+      home && scrolled && "shadow-sm"
+    )}>
       <div className="bg-primary text-text-inverse">
         <Container className="flex min-h-10 flex-wrap items-center justify-between gap-x-4 gap-y-1 py-2 text-xs">
           <p className="hidden md:block">
@@ -58,7 +80,7 @@ export function Header() {
       </div>
 
       <Container className="flex min-h-24 items-center justify-between gap-2 py-4 sm:gap-4 lg:min-h-28">
-        <Logo compact />
+        <Logo compact inverse={transparent} />
 
         <nav aria-label="Main navigation" className="hidden items-center gap-6 lg:flex xl:gap-8">
           {desktopNavigation.map((item) => (
@@ -66,7 +88,12 @@ export function Header() {
               key={item.href}
               href={item.href}
               aria-current={pathname === item.href ? "page" : undefined}
-              className="relative py-3 text-sm font-medium text-text-secondary transition-colors after:absolute after:inset-x-0 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:bg-secondary after:transition-transform hover:text-primary hover:after:scale-x-100 aria-[current=page]:text-primary aria-[current=page]:after:scale-x-100"
+              className={cn(
+                "relative py-3 text-sm font-medium transition-colors duration-300 after:absolute after:inset-x-0 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:bg-secondary after:transition-transform hover:after:scale-x-100 aria-[current=page]:after:scale-x-100",
+                transparent
+                  ? "text-white/80 hover:text-white aria-[current=page]:text-white"
+                  : "text-text-secondary hover:text-primary aria-[current=page]:text-primary"
+              )}
             >
               {hindi ? item.labelHi : item.label}
             </Link>
@@ -79,13 +106,14 @@ export function Header() {
             size="sm"
             onClick={toggleLanguage}
             aria-label={hindi ? "Switch to English" : "हिंदी में बदलें"}
-            className="gap-1.5 px-2"
+            className={cn("gap-1.5 px-2", transparent && "text-white hover:bg-white/10 active:bg-white/15")}
           >
             <Languages aria-hidden="true" className="size-4" />
             <span lang={hindi ? "en" : "hi"}>{hindi ? "English" : "हिंदी"}</span>
           </Button>
           <ButtonLink
             href="/contact"
+            variant={transparent ? "secondary" : "default"}
             aria-current={pathname === "/contact" ? "page" : undefined}
             className="hidden lg:inline-flex"
           >
@@ -95,7 +123,7 @@ export function Header() {
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <SheetTrigger asChild>
               <Button
-                variant="outline"
+                variant={transparent ? "outline-inverse" : "outline"}
                 size="icon"
                 className="shrink-0 lg:hidden"
                 aria-label={hindi ? "नेविगेशन मेन्यू खोलें" : "Open navigation menu"}

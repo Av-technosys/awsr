@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight, Check, ChevronLeft, ChevronRight } from "lucide-react";
+import { GalleryCarousel } from "@/components/about/gallery-carousel";
 import { useLanguage } from "@/components/providers/language-provider";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
@@ -287,42 +288,11 @@ export default function About() {
             </p>
           </div>
 
-          <div className="-mx-4 flex snap-x snap-mandatory scroll-pl-4 gap-5 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-10 sm:gap-y-10 sm:overflow-visible sm:px-0 sm:scroll-pl-0 lg:grid-cols-3 lg:gap-x-12 [&::-webkit-scrollbar]:hidden">
-            {galleryCategories.map((item, index) => (
-              <article
-                key={item.title.en}
-                className="w-[80%] shrink-0 snap-start border-t border-border pt-8 sm:w-auto sm:shrink lg:pt-10"
-              >
-                <div className="mb-4 flex items-center justify-between">
-                  <span
-                    aria-hidden="true"
-                    className="text-xs font-medium tracking-widest text-secondary"
-                  >
-                    0{index + 1}
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setSelectedIndex(index)}
-                  aria-label={item.title[language]}
-                  className="group block w-full text-left"
-                >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-border bg-section-bg">
-                    <Image
-                      src={item.image}
-                      alt={item.title[language]}
-                      fill
-                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 80vw"
-                      className="object-cover transition-transform duration-300 group-hover:scale-105"
-                    />
-                  </div>
-                  <h3 className="mt-4 font-secondary text-2xl leading-snug font-medium text-primary transition-colors group-hover:text-secondary">
-                    {item.title[language]}
-                  </h3>
-                </button>
-              </article>
-            ))}
-          </div>
+          <GalleryCarousel
+            photos={galleryCategories}
+            language={language}
+            onOpen={setSelectedIndex}
+          />
         </Container>
       </section>
 

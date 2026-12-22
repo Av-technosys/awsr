@@ -6,7 +6,6 @@ import {
   BedDouble,
   BookOpen,
   HeartHandshake,
-  Check,
   Moon,
   ShieldCheck,
   Sun,
@@ -15,10 +14,12 @@ import {
   Utensils,
   WashingMachine,
 } from "lucide-react";
+import { EligibilitySection } from "@/components/eligibility/eligibility-section";
 import { useLanguage } from "@/components/providers/language-provider";
 import { Container } from "@/components/ui/container";
+import { ImagePreview } from "@/components/ui/image-preview";
 import { site } from "@/lib/site";
-import { copy, eligibility, facilities, mealTimes, pricingNotes, roomPricing, weeklyMenu } from "./content";
+import { copy, facilities, mealTimes, pricingNotes, roomPricing, weeklyMenu } from "./content";
 
 const facilityIcons = [ShieldCheck, BookOpen, BedDouble, Utensils, WashingMachine, HeartHandshake];
 const mealIcons = [Sunrise, Sun, Sunset, Moon];
@@ -76,7 +77,13 @@ export default function Facilities() {
             {facilities.map((facility, index) => {
               const Icon = facilityIcons[index];
               return (
-                <article key={facility.title.en} className="border-t border-border py-8 lg:py-10">
+                <article key={facility.title.en} className="min-w-0 border-t border-border py-8 lg:py-10">
+                  <ImagePreview
+                    src={facility.image}
+                    alt={facility.title[language]}
+                    sizes="(min-width: 1280px) 384px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    className="mb-6 aspect-[4/3] rounded-lg border border-border bg-section-bg"
+                  />
                   <div className="mb-6 flex items-center justify-between">
                     <Icon aria-hidden="true" className="size-7 stroke-[1.4] text-primary" />
                     <span aria-hidden="true" className="text-xs font-medium tracking-widest text-secondary">0{index + 1}</span>
@@ -97,27 +104,7 @@ export default function Facilities() {
         </Container>
       </section>
 
-      <section id="eligibility" aria-labelledby="eligibility-title" className="scroll-mt-8 border-y border-border bg-section-bg py-12 sm:py-16 lg:py-20">
-        <Container className="grid gap-8 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
-            <p className="text-xs font-medium tracking-widest text-secondary uppercase">{text.eligibility}</p>
-            <h2 id="eligibility-title" className="mt-4 font-secondary font-normal text-primary">
-              {text.eligibilityTitle}
-            </h2>
-            <p className="mt-5 max-w-md text-sm leading-7 text-text-secondary">
-              {text.eligibilityIntroduction}
-            </p>
-          </div>
-          <ul className="divide-y divide-border border-y border-border lg:col-span-7">
-            {eligibility.map((item) => (
-              <li key={item.en} className="flex items-start gap-4 py-5 text-base font-medium leading-7 text-primary">
-                <Check aria-hidden="true" className="mt-1 size-5 shrink-0 text-secondary" />
-                {item[language]}
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
+      <EligibilitySection />
 
       <section id="pricing" aria-labelledby="pricing-title" className="scroll-mt-8 pt-12 sm:pt-16 lg:pt-20">
         <Container>
